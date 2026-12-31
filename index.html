@@ -37,10 +37,19 @@ input,textarea{width:100%;background:#171717;border:1px solid #5f6368;border-rad
 <h3>Payment method</h3>
 <button class="add" onclick="pilihan.style.display='block'"><span id="metodeTeks">Add payment method</span><span>+</span></button>
 <div id="pilihan">
-<button onclick="pilih('QRIS')">📷 QRIS</button>
-<button onclick="pilih('DANA')">💙 DANA</button>
-<button onclick="pilih('Transfer BRI')">🏦 Transfer BRI</button>
-<button onclick="pilih('COD / Tunai')">📦 COD / Tunai</button>
+<label><b>Metode Pembayaran</b></label>
+
+<div style="border:1px solid #ddd;border-radius:10px;padding:15px;margin-top:10px;">
+  <label style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee;">
+    <span>💳 &nbsp;Visa</span>
+    <input type="radio" name="pembayaran" value="Visa" required>
+  </label>
+
+  <label style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;">
+    <span>💳 &nbsp;Kartu Kredit</span>
+    <input type="radio" name="pembayaran" value="Kartu Kredit" required>
+  </label>
+</div>
 </div>
 </div>
 <button class="start" onclick="daftar()">Daftar Sekarang</button>
