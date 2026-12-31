@@ -1,1 +1,61 @@
-
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daftar Sub Pangkalan - HARI PATRA</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#202124;color:#e8eaed;padding:16px}
+.box{max-width:560px;margin:auto;background:#303134;border-radius:24px;padding:22px}
+.info{font-size:17px;line-height:1.5;margin-bottom:20px}
+.inner{background:#171717;border-radius:4px;padding:22px 16px}
+h2{font-size:24px;font-weight:500} h3{font-size:19px;font-weight:400;margin:22px 0 12px}
+.sub{color:#bdc1c6} label{display:block;color:#bdc1c6;font-size:14px;margin:14px 0 6px}
+input,textarea{width:100%;background:#171717;border:1px solid #5f6368;border-radius:8px;padding:14px;color:#fff;font-size:16px}
+.add{width:100%;background:none;border:1px solid #5f6368;border-radius:8px;padding:18px 16px;color:#8ab4f8;font-size:17px;display:flex;justify-content:space-between;cursor:pointer}
+#pilihan{display:none;margin-top:12px}
+#pilihan button{width:100%;margin:6px 0;padding:14px;border-radius:8px;border:1px solid #5f6368;background:#202124;color:#fff;text-align:left;cursor:pointer}
+.start{margin-top:22px;background:#a8c7fa;color:#062e6f;border:0;padding:13px 24px;border-radius:24px;font-size:16px;font-weight:600;cursor:pointer;width:100%}
+</style>
+</head>
+<body>
+<div class="box">
+<p class="info">Daftar jadi <b>Sub Pangkalan HARI PATRA</b>. Isi form di bawah, dak ado biaya pendaftaran.</p>
+<div class="inner">
+<h2>Daftar Sub Pangkalan</h2>
+<p class="sub">Data ini dikirim ke WhatsApp admin untuk diverifikasi.</p>
+<h3>Data Pemilik</h3>
+<label>Namo pemilik *</label><input id="pemilik" placeholder="Contoh: Budi">
+<label>Nomor WhatsApp aktif *</label><input id="wa" type="tel" placeholder="08xxxxxxxxxx">
+<h3>Data Toko / Pangkalan</h3>
+<label>Namo toko / pangkalan *</label><input id="toko" placeholder="Contoh: Toko Berkah">
+<label>Alamat lengkap *</label><textarea id="alamat" rows="3" placeholder="Jalan, RT/RW, kelurahan/desa"></textarea>
+<label>Kecamatan *</label><input id="kecamatan">
+<label>Kabupaten / Kota *</label><input id="kabupaten" placeholder="Contoh: Palembang">
+<label>Provinsi</label><input id="provinsi" value="Sumatera Selatan">
+<h3>Payment method</h3>
+<button class="add" onclick="pilihan.style.display='block'"><span id="metodeTeks">Add payment method</span><span>+</span></button>
+<div id="pilihan">
+<button onclick="pilih('QRIS')">📷 QRIS</button>
+<button onclick="pilih('DANA')">💙 DANA</button>
+<button onclick="pilih('Transfer BRI')">🏦 Transfer BRI</button>
+<button onclick="pilih('COD / Tunai')">📦 COD / Tunai</button>
+</div>
+</div>
+<button class="start" onclick="daftar()">Daftar Sekarang</button>
+</div>
+<script>
+let metode='';const $=id=>document.getElementById(id);
+function pilih(m){metode=m;$('metodeTeks').textContent=m;$('pilihan').style.display='none'}
+function daftar(){
+ for(const id of ['pemilik','wa','toko','alamat','kecamatan','kabupaten']){
+  if(!$(id).value.trim()){alert('Isi dulu: '+id);return}
+ }
+ if(!metode){alert('Pilih metode pembayaran dulu');return}
+ const pesan=`DAFTAR SUB PANGKALAN HARI PATRA\n\nNamo pemilik: ${$('pemilik').value}\nNomor WA: ${$('wa').value}\nNamo toko: ${$('toko').value}\nAlamat: ${$('alamat').value}\nKecamatan: ${$('kecamatan').value}\nKabupaten/Kota: ${$('kabupaten').value}\nProvinsi: ${$('provinsi').value}\nMetode pembayaran: ${metode}`;
+ window.open('https://wa.me/628xxxxxxxxxx?text='+encodeURIComponent(pesan));
+}
+</script>
+</body>
+</html>
