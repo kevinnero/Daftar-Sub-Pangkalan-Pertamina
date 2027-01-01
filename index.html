@@ -39,16 +39,22 @@ input,textarea{width:100%;background:#171717;border:1px solid #5f6368;border-rad
 <div id="pilihan">
 <label><b>Metode Pembayaran</b></label>
 
-<div style="border:1px solid #ddd;border-radius:10px;padding:15px;margin-top:10px;">
-  <label style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee;">
-    <span>💳 &nbsp;Visa</span>
-    <input type="radio" name="pembayaran" value="Visa" required>
-  </label>
+<script>
+function pilih(m){
+  metode=m;
+  $('metodeTeks').textContent=m;
+  $('pilihan').style.display='none';
+  $('detailBayar').style.display='block';
 
-  <label style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;">
-    <span>💳 &nbsp;Kartu Kredit</span>
-    <input type="radio" name="pembayaran" value="Kartu Kredit" required>
-  </label>
+  if(m==='QRIS'){
+    $('isiDetail').innerHTML='<p><b>Scan QRIS Hari Patra</b></p><img src="qris.png" style="width:100%;max-width:300px;border-radius:12px;margin-top:12px">';
+  } else if(m==='Transfer Bank'){
+    $('isiDetail').innerHTML='<p><b>Transfer Bank</b></p><p style="margin-top:10px;line-height:1.7">Bank: BNI<br>Nomor Rekening: 2114844748<br>Atas Nama: LINTRA L</p>';
+  } else {
+    $('isiDetail').innerHTML='<p><b>E-Wallet</b></p><p style="margin-top:10px;line-height:1.7">DANA / SHOPEEPAY /<br>081368302972<br>Atas Nama: M DEVRINO</p>';
+  }
+}
+</script>
 </div>
 </div>
 </div>
@@ -63,7 +69,7 @@ function daftar(){
  }
  if(!metode){alert('Pilih metode pembayaran dulu');return}
  const pesan=`DAFTAR SUB PANGKALAN HARI PATRA\n\nNamo pemilik: ${$('pemilik').value}\nNomor WA: ${$('wa').value}\nNamo toko: ${$('toko').value}\nAlamat: ${$('alamat').value}\nKecamatan: ${$('kecamatan').value}\nKabupaten/Kota: ${$('kabupaten').value}\nProvinsi: ${$('provinsi').value}\nMetode pembayaran: ${metode}`;
- window.open('https://wa.me/628xxxxxxxxxx?text='+encodeURIComponent(pesan));
+ window.open('https://wa.me/6281374398714?text='+encodeURIComponent(pesan));
 }
 </script>
 </body>
