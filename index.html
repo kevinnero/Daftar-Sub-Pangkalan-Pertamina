@@ -36,20 +36,30 @@ input,textarea{width:100%;background:#171717;border:1px solid #5f6368;border-rad
 <label>Provinsi</label><input id="provinsi" value="Sumatera Selatan">
 <h3>Payment method</h3>
 
-<script>
-function pilih(m){
-  metode=m;
-  $('metodeTeks').textContent=m;
-  $('pilihan').style.display='none';
-  $('detailBayar').style.display='block';
+<div class="top"><div>☰</div><div class="logo">🔥 HARI PATRA</div><div class="search">Telusuri produk...</div><div>👤</div></div>
 
-  if(m==='QRIS'){
-    $('isiDetail').innerHTML='<p><b>Scan QRIS Hari Patra</b></p><img src="qris.png" style="width:100%;max-width:300px;border-radius:12px;margin-top:12px">';
-  } else if(m==='Transfer Bank'){
-    $('isiDetail').innerHTML='<p><b>Transfer Bank</b></p><p style="margin-top:10px;line-height:1.7">Bank: BNI<br>Nomor Rekening: 2114844748<br>Atas Nama: LINTRA L</p>';
-  } else {
-    $('isiDetail').innerHTML='<p><b>E-Wallet</b></p><p style="margin-top:10px;line-height:1.7">DANA / SHOPEEPAY /<br>081368302972<br>Atas Nama: M DEVRINO</p>';
-  }
+<div class="side">
+<a href="#">🏠 Beranda</a><a href="#">🛍️ Produk</a><a href="#">🧾 Pesanan</a>
+<a class="active" href="#">💳 Metode Pembayaran</a><a href="#">🤖 Bot WA</a><a href="#">⚙️ Pengaturan</a>
+</div>
+
+<div class="main">
+<h1>Metode Pembayaran</h1>
+<p class="sub">HARI PATRA • Pilih cara bayar, terus kirim bukti ke WhatsApp admin</p>
+
+<div class="card">
+<label>Total belanja (Rp)</label>
+<input id="total" type="number" value="75000" oninput="hitung()">
+<div>Total bayar: <span class="total" id="hasil">Rp75.000</span></div>
+</div>
+
+<div class="card pay"><div><b>QRIS</b><p>Scan pakai DANA / OVO / GoPay / m-Banking</p><p>a.n. HARI PATRA</p></div><button onclick="pilih('QRIS')">Pilih</button></div>
+
+<div class="card pay"><div><b>DANA</b><p id="dana">08xx-xxxx-xxxx</p><p>a.n. HARI PATRA</p></div><div><button class="pilih" onclick="salin('dana')">Salin</button> <button onclick="pilih('DANA')">Pilih</button></div></div>
+
+<div class="card pay"><div><b>Transfer BRI</b><p id="bri">xxxx-xx-xxxxxx-xx-x</p><p>a.n. HARI PATRA</p></div><div><button class="pilih" onclick="salin('bri')">Salin</button> <button onclick="pilih('Transfer BRI')">Pilih</button></div></div>
+
+<div class="card pay"><div><b>COD</b><p>Bayar di tempat pas barang sampai</p
 }
 </script>
 </div>
